@@ -12,11 +12,10 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <style>
+        /* === All existing styles remain exactly the same === */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
         body { background: #f0f2f5; min-height: 100vh; }
         .watermark { position: fixed; bottom: 10px; right: 10px; font-size: 10px; color: rgba(0,0,0,0.3); background: rgba(255,255,255,0.5); padding: 4px 10px; border-radius: 20px; z-index: 999; pointer-events: none; font-weight: bold; }
-        
-        /* ===== SIDEBAR ===== */
         .sidebar { position: fixed; left: 0; top: 0; width: 260px; height: 100%; background: #0a2f2a; color: white; z-index: 1000; transition: transform 0.3s; overflow-y: auto; box-shadow: 2px 0 10px rgba(0,0,0,0.1); }
         .sidebar.closed { transform: translateX(-260px); }
         .sidebar-header { padding: 25px 20px; text-align: center; border-bottom: 1px solid rgba(255,215,0,0.2); }
@@ -26,22 +25,16 @@
         .nav-item { padding: 12px 20px; display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.85); cursor: pointer; transition: 0.2s; margin: 3px 8px; border-radius: 12px; font-weight: 500; }
         .nav-item:hover, .nav-item.active { background: rgba(255,205,60,0.2); color: #ffdf7e; }
         .nav-item .badge { background: #dc2626; color: white; font-size: 9px; padding: 1px 8px; border-radius: 12px; margin-left: auto; }
-        
-        /* ===== MAIN ===== */
         .main-content { margin-left: 260px; padding: 20px; min-height: 100vh; transition: margin-left 0.3s; }
         .mobile-menu-btn { display: none; position: fixed; top: 15px; left: 15px; z-index: 1001; background: #0a2f2a; color: white; border: none; width: 45px; height: 45px; border-radius: 12px; font-size: 20px; cursor: pointer; }
         .top-bar { background: white; border-radius: 20px; padding: 15px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
         .top-bar .teacher-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .top-bar .teacher-info .name { font-weight: 600; }
         .top-bar .teacher-info .school { color: #64748b; font-size: 13px; }
-        
-        /* ===== STATS ===== */
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 15px; margin-bottom: 20px; }
         .stat-card { background: white; border-radius: 20px; padding: 18px; display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
         .stat-card:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         .stat-icon { background: #e8f5e9; border-radius: 18px; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #1e6b3b; }
-        
-        /* ===== ACTIONS ===== */
         .quick-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
         .action-btn { background: white; border: none; padding: 10px 22px; border-radius: 40px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: 0.2s; font-size: 13px; border: 1px solid #ddd; }
         .action-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.1); }
@@ -53,8 +46,6 @@
         .action-btn.whatsapp { background: #25D366; color: white; border: none; }
         .action-btn.purple { background: #7c3aed; color: white; border: none; }
         .action-btn.teal { background: #0d9488; color: white; border: none; }
-        
-        /* ===== CARDS ===== */
         .section-card { background: white; border-radius: 24px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
         .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eef2f5; }
         .section-header h3 { font-size: 18px; color: #1a3a1a; }
@@ -65,20 +56,14 @@
         .data-table tr:hover { background: #f8fafc; }
         .mark-input { width: 65px; padding: 6px; border-radius: 12px; border: 1px solid #cbd5e1; text-align: center; }
         .grade-badge { display: inline-block; padding: 3px 10px; border-radius: 30px; color: white; font-size: 10px; font-weight: bold; white-space: nowrap; }
-        
-        /* ===== TOAST ===== */
         .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 10px 20px; border-radius: 40px; z-index: 3000; animation: fadeOut 3s ease; font-size: 13px; max-width: 90%; text-align: center; word-wrap: break-word; }
         @keyframes fadeOut { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
-        
-        /* ===== MODAL ===== */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; }
         .modal-content { background: white; border-radius: 28px; max-width: 700px; width: 90%; padding: 25px; max-height: 85vh; overflow-y: auto; }
         .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
         input, select, textarea { border-radius: 12px; border: 1px solid #ddd; padding: 10px 12px; font-size: 13px; width: 100%; }
         input:focus, select:focus { outline: none; border-color: #166534; }
         label { font-weight: 500; display: block; margin-top: 10px; margin-bottom: 4px; font-size: 13px; color: #1a3a1a; }
-        
-        /* ===== LOGIN ===== */
         .auth-container { max-width: 440px; margin: 40px auto; background: white; border-radius: 40px; padding: 40px 35px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
         .auth-container .logo { width: 70px; height: 70px; border-radius: 50%; background: #0a2f2a; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: white; font-size: 32px; }
         .auth-container h2 { color: #0a2f2a; }
@@ -86,8 +71,6 @@
         .auth-container .login-form input { margin: 8px 0; }
         .auth-container .login-form button { width: 100%; justify-content: center; margin-top: 10px; }
         .auth-container .moe-field { background: #f0fdf4; border-radius: 12px; padding: 12px; margin: 10px 0; border: 2px dashed #166534; }
-        
-        /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-260px); }
             .sidebar.open { transform: translateX(0); }
@@ -97,8 +80,6 @@
             .data-table th, .data-table td { padding: 8px 4px; }
             .auth-container { margin: 20px 12px; padding: 30px 20px; }
         }
-        
-        /* ===== MISC ===== */
         .drop-zone { border: 2px dashed #ddd; padding: 30px; text-align: center; border-radius: 16px; cursor: pointer; transition: 0.3s; background: #fafafa; }
         .drop-zone:hover, .drop-zone.dragover { border-color: #166534; background: #f0fdf4; }
         .import-preview-table { max-height: 400px; overflow-y: auto; }
@@ -323,13 +304,13 @@
         
         let auth, db;
         let currentUser = null;
-        let currentTeacher = null;      // teacher document data
+        let currentTeacher = null;      // teacher document data (from subcollection)
         let teacherStudents = [];
-        let teacherSchoolData = null;   // the school document for this teacher
-        let teacherMarks = {};          // { subject: { studentId: mark } }
-        let messageThreads = {};
+        let teacherSchoolData = null;   // { id, ... } school document (just the id is enough)
+        let teacherMarks = {};          // Not used anymore, but kept for compatibility
         let assignments = [];
-        let teacherUnsubscribe = null;
+        let teacherUnsubscribe = null;  // will hold real-time listeners
+        let teacherListeners = [];      // array of unsubscribe functions
         
         // ==================== INIT ====================
         try {
@@ -377,9 +358,22 @@
             if (n <= 6) return subjectsMap.upperPrimary;
             return subjectsMap.juniorSecondary;
         }
-        function avg(s) { if (!s.marks) return 0; let vals = Object.values(s.marks); if (vals.length === 0) return 0; return vals.reduce((a,b)=>a+b,0)/vals.length; }
-        function getMark(s, area) { if (!s.marks) return 0; let key = area.toLowerCase().replace(/[^a-z]/g,''); return s.marks[key] || 0; }
-        function setMark(s, area, val) { let key = area.toLowerCase().replace(/[^a-z]/g,''); if(!s.marks) s.marks = {}; s.marks[key] = val; }
+        function avg(s) { 
+            if (!s.marks) return 0; 
+            let vals = Object.values(s.marks); 
+            if (vals.length === 0) return 0; 
+            return vals.reduce((a,b)=>a+b,0)/vals.length; 
+        }
+        function getMark(s, area) { 
+            if (!s.marks) return 0; 
+            let key = area.toLowerCase().replace(/[^a-z]/g,''); 
+            return s.marks[key] || 0; 
+        }
+        function setMark(s, area, val) { 
+            let key = area.toLowerCase().replace(/[^a-z]/g,''); 
+            if(!s.marks) s.marks = {}; 
+            s.marks[key] = val; 
+        }
         
         const performanceLevels = {
             "EE1": { min: 90, max: 100, code: "EE1", points: 8, descriptor: "Exceptional", color: "#0d9488" },
@@ -414,36 +408,36 @@
                 const cred = await auth.signInWithEmailAndPassword(email, password);
                 currentUser = cred.user;
                 
-                // Verify this is a teacher account linked to this school
-                const teacherDoc = await db.collection('teachers')
-                    .where('auth_uid', '==', currentUser.uid)
-                    .where('moeCode', '==', moeCode)
-                    .get();
-                
-                if (teacherDoc.empty) {
-                    await auth.signOut();
-                    showToast('❌ No teacher account found for this school. Please check your MOE code.', true);
-                    return;
-                }
-                
-                // Get teacher data
-                const doc = teacherDoc.docs[0];
-                currentTeacher = { id: doc.id, ...doc.data() };
-                
-                // Verify the school exists with this MOE code
-                const schoolDoc = await db.collection('schools')
+                // Get school by MOE code
+                const schoolSnap = await db.collection('schools')
                     .where('settings.moeCode', '==', moeCode)
                     .get();
-                
-                if (schoolDoc.empty) {
+                if (schoolSnap.empty) {
                     await auth.signOut();
                     showToast('❌ School not found. Please check your MOE code.', true);
                     return;
                 }
+                const schoolDoc = schoolSnap.docs[0];
+                teacherSchoolData = { id: schoolDoc.id, ...schoolDoc.data() };
                 
-                teacherSchoolData = { id: schoolDoc.docs[0].id, ...schoolDoc.docs[0].data() };
+                // Get teacher profile from subcollection
+                const teacherDoc = await db.collection('schools').doc(teacherSchoolData.id)
+                    .collection('teachers').doc(currentUser.uid).get();
+                if (!teacherDoc.exists) {
+                    await auth.signOut();
+                    showToast('❌ Teacher profile not found for this school.', true);
+                    return;
+                }
+                currentTeacher = { id: teacherDoc.id, ...teacherDoc.data() };
                 
-                // Load teacher's students
+                // Verify assigned grade/stream exist
+                if (!currentTeacher.assignedGrade || !currentTeacher.assignedStream) {
+                    await auth.signOut();
+                    showToast('❌ Teacher profile missing assigned grade or stream.', true);
+                    return;
+                }
+                
+                // Load teacher's data (students, etc.)
                 await loadTeacherData();
                 
                 // Show main app
@@ -453,13 +447,13 @@
                 // Update UI
                 document.getElementById('topTeacherName').textContent = currentTeacher.name || 'Teacher';
                 document.getElementById('topTeacherSchool').textContent = teacherSchoolData.settings?.name || 'School';
-                document.getElementById('topTeacherClass').textContent = `${currentTeacher.grade || 'N/A'} - ${currentTeacher.stream || 'N/A'}`;
+                document.getElementById('topTeacherClass').textContent = `${currentTeacher.assignedGrade} - ${currentTeacher.assignedStream}`;
                 document.getElementById('sidebarTeacherName').textContent = currentTeacher.name || 'Teacher';
                 document.getElementById('sidebarMoeCode').textContent = `MOE: ${moeCode}`;
                 
                 showToast(`Welcome, ${currentTeacher.name}!`, false);
                 
-                // Load dashboard and sections
+                // Load all sections
                 loadTeacherDashboard();
                 filterTeacherStudents();
                 populateSubjectDropdown();
@@ -473,49 +467,96 @@
             }
         };
         
-        // ==================== LOAD TEACHER DATA ====================
+        // ==================== LOAD TEACHER DATA (Subcollections) ====================
         async function loadTeacherData() {
             if (!currentTeacher || !teacherSchoolData) return;
             
-            // Get students for this teacher's class and stream
-            const allStudents = teacherSchoolData.students || [];
-            teacherStudents = allStudents.filter(s => 
-                s.class === currentTeacher.grade && 
-                s.stream === currentTeacher.stream
-            );
+            const schoolId = teacherSchoolData.id;
+            const grade = currentTeacher.assignedGrade;
+            const stream = currentTeacher.assignedStream;
             
-            // Attach real-time listener for this teacher's school data
-            if (teacherUnsubscribe) {
-                teacherUnsubscribe();
-                teacherUnsubscribe = null;
-            }
+            // Load students from subcollection
+            const studentsSnap = await db.collection('schools').doc(schoolId)
+                .collection('students')
+                .where('class', '==', grade)
+                .where('stream', '==', stream)
+                .get();
+            teacherStudents = studentsSnap.docs.map(doc => {
+                const data = doc.data();
+                return { id: doc.id, ...data };
+            });
             
-            teacherUnsubscribe = db.collection('schools').doc(teacherSchoolData.id)
-                .onSnapshot((snap) => {
-                    if (snap.exists) {
-                        const data = snap.data();
-                        teacherSchoolData = { id: snap.id, ...data };
-                        const all = teacherSchoolData.students || [];
-                        teacherStudents = all.filter(s => 
-                            s.class === currentTeacher.grade && 
-                            s.stream === currentTeacher.stream
-                        );
+            // Set up real-time listeners (clear previous ones)
+            detachListeners();
+            attachRealtimeListeners(schoolId, grade, stream);
+        }
+        
+        // ==================== REAL-TIME LISTENERS ====================
+        function detachListeners() {
+            teacherListeners.forEach(unsub => { try { unsub(); } catch(e) {} });
+            teacherListeners = [];
+        }
+        
+        function attachRealtimeListeners(schoolId, grade, stream) {
+            // Listen to students changes
+            const unsubStudents = db.collection('schools').doc(schoolId)
+                .collection('students')
+                .where('class', '==', grade)
+                .where('stream', '==', stream)
+                .onSnapshot(snapshot => {
+                    teacherStudents = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    // Refresh UI if visible
+                    if (document.getElementById('studentsSection').style.display !== 'none') {
                         filterTeacherStudents();
-                        loadTeacherDashboard();
-                        loadTeacherMarks();
-                        showToast('🔄 Data updated', false);
                     }
-                }, (err) => {
-                    console.warn('Listener error:', err);
+                    loadTeacherDashboard(); // update stats
+                    // Also refresh marks if on marks tab
+                    if (document.getElementById('marksSection').style.display !== 'none') {
+                        loadTeacherMarks();
+                    }
                 });
+            teacherListeners.push(unsubStudents);
+            
+            // Listen to markSheets – refresh when marks change
+            const unsubMarks = db.collection('schools').doc(schoolId)
+                .collection('markSheets')
+                .where('class', '==', grade)
+                .where('stream', '==', stream)
+                .onSnapshot(() => {
+                    if (document.getElementById('marksSection').style.display !== 'none') {
+                        loadTeacherMarks();
+                    }
+                });
+            teacherListeners.push(unsubMarks);
+            
+            // Listen to attendance – refresh if visible
+            const unsubAttendance = db.collection('schools').doc(schoolId)
+                .collection('attendance')
+                .where('class', '==', grade)
+                .where('stream', '==', stream)
+                .onSnapshot(() => {
+                    if (document.getElementById('attendanceSection').style.display !== 'none') {
+                        loadTeacherAttendance();
+                    }
+                });
+            teacherListeners.push(unsubAttendance);
+            
+            // Listen to assignments
+            const unsubAssignments = db.collection('schools').doc(schoolId)
+                .collection('assignments')
+                .where('grade', '==', grade)
+                .where('stream', '==', stream)
+                .onSnapshot(() => {
+                    if (document.getElementById('assignmentsSection').style.display !== 'none') {
+                        loadTeacherAssignments();
+                    }
+                });
+            teacherListeners.push(unsubAssignments);
         }
         
         // ==================== LOGOUT ====================
         window.doLogout = async function() {
-            if (teacherUnsubscribe) {
-                teacherUnsubscribe();
-                teacherUnsubscribe = null;
-            }
+            detachListeners();
             await auth.signOut();
             currentUser = null;
             currentTeacher = null;
@@ -614,8 +655,8 @@
                     <td><strong>${avg(s).toFixed(1)}%</strong></td>
                     <td><span class="grade-badge" style="background:${level.color};">${level.code}</span></td>
                     <td>
-                        <i class="fas fa-print print-icon" onclick="window.printStudentReport(${teacherStudents.indexOf(s)})"></i>
-                        <i class="fas fa-trash-alt delete-icon" onclick="window.deleteTeacherStudent(${teacherStudents.indexOf(s)})"></i>
+                        <i class="fas fa-print print-icon" onclick="window.printStudentReport('${s.id}')"></i>
+                        <i class="fas fa-trash-alt delete-icon" onclick="window.deleteTeacherStudent('${s.id}')"></i>
                     </td>
                 </tr>`;
             });
@@ -645,39 +686,33 @@
                     code = `TCH-${Date.now().toString().slice(-6)}`;
                 }
                 
-                // Check duplicate
-                if (teacherStudents.find(s => s.admNo === upi)) {
+                // Check duplicate UPI in subcollection
+                const dupCheck = await db.collection('schools').doc(teacherSchoolData.id)
+                    .collection('students')
+                    .where('admNo', '==', upi)
+                    .get();
+                if (!dupCheck.empty) {
                     showToast('UPI already exists!', true);
                     return;
                 }
                 
                 const newStudent = {
-                    id: Date.now(),
                     admNo: upi,
                     name: name,
-                    class: currentTeacher.grade,
-                    stream: currentTeacher.stream,
+                    class: currentTeacher.assignedGrade,
+                    stream: currentTeacher.assignedStream,
                     parentPhone: phone,
                     studentCode: code,
                     marks: {},
                     regDate: new Date().toISOString(),
                     isBoarding: false,
-                    addedBy: currentTeacher.id
+                    addedBy: currentTeacher.id,
+                    addedByTeacher: currentTeacher.name
                 };
                 
-                // Add to school's students array
-                const allStudents = teacherSchoolData.students || [];
-                allStudents.push(newStudent);
-                await db.collection('schools').doc(teacherSchoolData.id).update({ students: allStudents });
+                await db.collection('schools').doc(teacherSchoolData.id)
+                    .collection('students').add(newStudent);
                 
-                // Refresh local data
-                teacherSchoolData.students = allStudents;
-                teacherStudents = allStudents.filter(s => 
-                    s.class === currentTeacher.grade && s.stream === currentTeacher.stream
-                );
-                
-                filterTeacherStudents();
-                loadTeacherDashboard();
                 closeModal('addStudentModal');
                 showToast(`✅ ${name} added to your class!`, false);
             } catch(e) {
@@ -686,30 +721,23 @@
             }
         };
         
-        window.deleteTeacherStudent = function(idx) {
-            const s = teacherStudents[idx];
+        window.deleteTeacherStudent = async function(studentId) {
+            const s = teacherStudents.find(st => st.id === studentId);
             if (!s) return;
             if (!confirm(`Remove ${s.name} from your class? This will delete them from the school.`)) return;
             
-            const allStudents = (teacherSchoolData.students || []).filter(st => st.id !== s.id);
-            db.collection('schools').doc(teacherSchoolData.id).update({ students: allStudents })
-                .then(() => {
-                    teacherSchoolData.students = allStudents;
-                    teacherStudents = allStudents.filter(st => 
-                        st.class === currentTeacher.grade && st.stream === currentTeacher.stream
-                    );
-                    filterTeacherStudents();
-                    loadTeacherDashboard();
-                    showToast(`✅ ${s.name} removed.`, false);
-                })
-                .catch(e => {
-                    console.error("Delete error:", e);
-                    showToast('❌ Error deleting student.', true);
-                });
+            try {
+                await db.collection('schools').doc(teacherSchoolData.id)
+                    .collection('students').doc(studentId).delete();
+                showToast(`✅ ${s.name} removed.`, false);
+            } catch(e) {
+                console.error("Delete error:", e);
+                showToast('❌ Error deleting student.', true);
+            }
         };
         
-        window.printStudentReport = function(idx) {
-            const s = teacherStudents[idx];
+        window.printStudentReport = function(studentId) {
+            const s = teacherStudents.find(st => st.id === studentId);
             if (!s) return;
             const subs = getSubjects(s.class);
             let html = `<div style="padding:20px; font-family:sans-serif;">
@@ -738,7 +766,7 @@
         // ==================== MARKS ====================
         function populateSubjectDropdown() {
             const select = document.getElementById('teacherMarksSubject');
-            const subs = getSubjects(currentTeacher?.grade);
+            const subs = getSubjects(currentTeacher?.assignedGrade);
             select.innerHTML = '';
             subs.forEach(s => {
                 const opt = document.createElement('option');
@@ -748,15 +776,48 @@
             });
         }
         
-        window.loadTeacherMarks = function() {
+        window.loadTeacherMarks = async function() {
             const subject = document.getElementById('teacherMarksSubject').value;
-            if (!subject) return;
+            if (!subject) {
+                document.getElementById('teacherMarksContainer').innerHTML = '<div style="text-align:center; padding:30px; color:#64748b;">Select a subject.</div>';
+                return;
+            }
             const container = document.getElementById('teacherMarksContainer');
             if (teacherStudents.length === 0) {
                 container.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b;">No students in your class.</div>';
                 return;
             }
             
+            // Build a map of student marks for this subject from markSheets subcollection
+            // We need to query markSheets for this subject, class, stream
+            const schoolId = teacherSchoolData.id;
+            const grade = currentTeacher.assignedGrade;
+            const stream = currentTeacher.assignedStream;
+            const term = 'Term 1'; // default
+            const year = new Date().getFullYear();
+            
+            const marksSnap = await db.collection('schools').doc(schoolId)
+                .collection('markSheets')
+                .where('class', '==', grade)
+                .where('stream', '==', stream)
+                .where('subject', '==', subject)
+                .where('term', '==', term)
+                .where('year', '==', year)
+                .get();
+            
+            const marksMap = {};
+            marksSnap.docs.forEach(doc => {
+                const data = doc.data();
+                marksMap[data.studentId] = data.marks[subject] || 0;
+            });
+            
+            // Also ensure each student object has the mark in its local marks field (for avg calc)
+            teacherStudents.forEach(s => {
+                const val = marksMap[s.id] || 0;
+                setMark(s, subject, val);
+            });
+            
+            // Render table
             let html = `<div class="table-wrapper"><table class="data-table"><thead><tr><th>#</th><th>Student</th><th>${subject}</th><th>Level</th></tr></thead><tbody>`;
             teacherStudents.forEach((s, i) => {
                 const mark = getMark(s, subject);
@@ -776,7 +837,7 @@
                 inp.addEventListener('change', function() {
                     const val = Math.min(100, Math.max(0, parseInt(this.value) || 0));
                     this.value = val;
-                    const studentId = parseInt(this.dataset.studentid);
+                    const studentId = this.dataset.studentid;
                     const subject = this.dataset.subject;
                     const student = teacherStudents.find(s => s.id === studentId);
                     if (student) {
@@ -795,21 +856,46 @@
         };
         
         window.saveTeacherMarks = async function() {
+            const user = firebase.auth().currentUser;
+            const schoolId = teacherSchoolData.id;
+            const subject = document.getElementById('teacherMarksSubject').value;
+            const term = 'Term 1'; // TODO: make dynamic
+            const year = new Date().getFullYear();
+            const grade = currentTeacher.assignedGrade;
+            const stream = currentTeacher.assignedStream;
+            
+            const markInputs = document.querySelectorAll('.teacher-mark-input');
+            if (markInputs.length === 0) {
+                showToast('No marks to save.', true);
+                return;
+            }
+            
+            const batch = db.batch();
+            const sheetRef = db.collection('schools').doc(schoolId)
+                .collection('markSheets');
+            
+            markInputs.forEach(input => {
+                const studentId = input.dataset.studentid;
+                const markVal = parseInt(input.value) || 0;
+                const docId = `${studentId}_${subject}_${term}_${year}`;
+                const docRef = sheetRef.doc(docId);
+                const marksObj = {};
+                marksObj[subject] = markVal;
+                batch.set(docRef, {
+                    studentId,
+                    class: grade,
+                    stream: stream,
+                    subject,
+                    marks: marksObj,
+                    teacherId: user.uid,
+                    term,
+                    year,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+            });
+            
             try {
-                // All marks are already saved to the student objects via the change listener
-                // But we need to persist to Firebase
-                const allStudents = teacherSchoolData.students || [];
-                // Update the school doc with the modified student marks
-                const updatedStudents = allStudents.map(s => {
-                    const localStudent = teacherStudents.find(ts => ts.id === s.id);
-                    if (localStudent) {
-                        s.marks = localStudent.marks;
-                    }
-                    return s;
-                });
-                
-                await db.collection('schools').doc(teacherSchoolData.id).update({ students: updatedStudents });
-                teacherSchoolData.students = updatedStudents;
+                await batch.commit();
                 showToast('✅ Marks saved successfully!', false);
             } catch(e) {
                 console.error("Save marks error:", e);
@@ -830,7 +916,7 @@
             const ws = XLSX.utils.json_to_sheet(data);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'Marks');
-            XLSX.writeFile(wb, `Marks_${subject}_${currentTeacher.grade}.xlsx`);
+            XLSX.writeFile(wb, `Marks_${subject}_${currentTeacher.assignedGrade}.xlsx`);
             showToast('✅ Exported!', false);
         };
         
@@ -943,10 +1029,10 @@
             
             try {
                 const schoolId = teacherSchoolData.id;
-                const snapshot = await db.collection('assignments')
-                    .where('schoolId', '==', schoolId)
-                    .where('grade', '==', currentTeacher.grade)
-                    .where('stream', '==', currentTeacher.stream)
+                const snapshot = await db.collection('schools').doc(schoolId)
+                    .collection('assignments')
+                    .where('grade', '==', currentTeacher.assignedGrade)
+                    .where('stream', '==', currentTeacher.assignedStream)
                     .orderBy('createdAt', 'desc')
                     .get();
                 
@@ -991,17 +1077,18 @@
             }
             
             try {
-                await db.collection('assignments').add({
-                    schoolId: teacherSchoolData.id,
-                    grade: currentTeacher.grade,
-                    stream: currentTeacher.stream,
-                    teacherId: currentTeacher.id,
-                    teacherName: currentTeacher.name,
-                    title: title,
-                    description: description,
-                    dueDate: dueDate,
-                    createdAt: Date.now()
-                });
+                await db.collection('schools').doc(teacherSchoolData.id)
+                    .collection('assignments').add({
+                        schoolId: teacherSchoolData.id,
+                        grade: currentTeacher.assignedGrade,
+                        stream: currentTeacher.assignedStream,
+                        teacherId: currentTeacher.id,
+                        teacherName: currentTeacher.name,
+                        title: title,
+                        description: description,
+                        dueDate: dueDate,
+                        createdAt: Date.now()
+                    });
                 closeModal('addAssignmentModal');
                 loadTeacherAssignments();
                 showToast('✅ Assignment created!', false);
@@ -1012,7 +1099,7 @@
         };
         
         // ==================== ATTENDANCE ====================
-        window.loadTeacherAttendance = function() {
+        window.loadTeacherAttendance = async function() {
             const container = document.getElementById('teacherAttendanceContainer');
             if (teacherStudents.length === 0) {
                 container.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b;">No students in your class.</div>';
@@ -1020,6 +1107,23 @@
             }
             
             const today = new Date().toISOString().split('T')[0];
+            // Load existing attendance for today to pre-check checkboxes
+            const schoolId = teacherSchoolData.id;
+            const grade = currentTeacher.assignedGrade;
+            const stream = currentTeacher.assignedStream;
+            const attendanceSnap = await db.collection('schools').doc(schoolId)
+                .collection('attendance')
+                .where('class', '==', grade)
+                .where('stream', '==', stream)
+                .where('date', '==', today)
+                .get();
+            
+            const attendanceMap = {};
+            attendanceSnap.docs.forEach(doc => {
+                const data = doc.data();
+                attendanceMap[data.studentId] = data.status === 'Present';
+            });
+            
             let html = `
                 <div style="margin-bottom:15px;">
                     <label>Date</label>
@@ -1029,10 +1133,11 @@
                 <div class="table-wrapper"><table class="data-table"><thead><tr><th>#</th><th>Student</th><th>Present</th></tr></thead><tbody>
             `;
             teacherStudents.forEach((s, i) => {
+                const checked = attendanceMap[s.id] !== undefined ? attendanceMap[s.id] : true; // default present
                 html += `<tr>
                     <td>${i+1}</td>
                     <td><strong>${escapeHtml(s.name)}</strong></td>
-                    <td><input type="checkbox" class="attendance-checkbox" data-studentid="${s.id}" checked></td>
+                    <td><input type="checkbox" class="attendance-checkbox" data-studentid="${s.id}" ${checked ? 'checked' : ''}></td>
                 </tr>`;
             });
             html += `</tbody></table></div>`;
@@ -1046,25 +1151,38 @@
                 return;
             }
             
+            const user = firebase.auth().currentUser;
+            const schoolId = teacherSchoolData.id;
+            const grade = currentTeacher.assignedGrade;
+            const stream = currentTeacher.assignedStream;
+            const term = 'Term 1';
+            const weekNumber = Math.ceil((new Date(date) - new Date(new Date().getFullYear(), 0, 1)) / (7 * 24 * 60 * 60 * 1000));
+            
             const checkboxes = document.querySelectorAll('.attendance-checkbox');
-            const attendance = {};
+            const batch = db.batch();
+            const attendanceRef = db.collection('schools').doc(schoolId)
+                .collection('attendance');
+            
             checkboxes.forEach(cb => {
-                const studentId = parseInt(cb.dataset.studentid);
-                attendance[studentId] = cb.checked;
+                const studentId = cb.dataset.studentid;
+                const status = cb.checked ? 'Present' : 'Absent';
+                const docId = `${studentId}_${date}`;
+                const docRef = attendanceRef.doc(docId);
+                batch.set(docRef, {
+                    studentId,
+                    class: grade,
+                    stream: stream,
+                    date,
+                    status,
+                    teacherId: user.uid,
+                    term,
+                    weekNumber,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
             });
             
             try {
-                const schoolId = teacherSchoolData.id;
-                const docRef = db.collection('attendance').doc(`${schoolId}_${date}`);
-                await docRef.set({
-                    schoolId,
-                    date,
-                    grade: currentTeacher.grade,
-                    stream: currentTeacher.stream,
-                    attendance,
-                    recordedBy: currentTeacher.id,
-                    recordedAt: Date.now()
-                }, { merge: true });
+                await batch.commit();
                 showToast('✅ Attendance saved!', false);
             } catch(e) {
                 console.error("Save attendance error:", e);
@@ -1075,30 +1193,28 @@
         // ==================== AUTO AUTH CHECK ====================
         auth.onAuthStateChanged(async (user) => {
             if (user && !currentTeacher) {
-                // Try to restore session
+                // Try to restore session using stored MOE code
                 const moeCode = document.getElementById('teacherMoeCode')?.value?.trim()?.toUpperCase();
                 if (moeCode) {
                     try {
-                        const teacherDoc = await db.collection('teachers')
-                            .where('auth_uid', '==', user.uid)
-                            .where('moeCode', '==', moeCode)
+                        const schoolSnap = await db.collection('schools')
+                            .where('settings.moeCode', '==', moeCode)
                             .get();
-                        if (!teacherDoc.empty) {
-                            currentUser = user;
-                            const doc = teacherDoc.docs[0];
-                            currentTeacher = { id: doc.id, ...doc.data() };
-                            
-                            const schoolDoc = await db.collection('schools')
-                                .where('settings.moeCode', '==', moeCode)
-                                .get();
-                            if (!schoolDoc.empty) {
-                                teacherSchoolData = { id: schoolDoc.docs[0].id, ...schoolDoc.docs[0].data() };
+                        if (!schoolSnap.empty) {
+                            const schoolDoc = schoolSnap.docs[0];
+                            const schoolId = schoolDoc.id;
+                            const teacherDoc = await db.collection('schools').doc(schoolId)
+                                .collection('teachers').doc(user.uid).get();
+                            if (teacherDoc.exists) {
+                                currentUser = user;
+                                teacherSchoolData = { id: schoolId, ...schoolDoc.data() };
+                                currentTeacher = { id: teacherDoc.id, ...teacherDoc.data() };
                                 await loadTeacherData();
                                 document.getElementById('authSection').style.display = 'none';
                                 document.getElementById('mainApp').style.display = 'block';
                                 document.getElementById('topTeacherName').textContent = currentTeacher.name || 'Teacher';
                                 document.getElementById('topTeacherSchool').textContent = teacherSchoolData.settings?.name || 'School';
-                                document.getElementById('topTeacherClass').textContent = `${currentTeacher.grade || 'N/A'} - ${currentTeacher.stream || 'N/A'}`;
+                                document.getElementById('topTeacherClass').textContent = `${currentTeacher.assignedGrade} - ${currentTeacher.assignedStream}`;
                                 document.getElementById('sidebarTeacherName').textContent = currentTeacher.name || 'Teacher';
                                 document.getElementById('sidebarMoeCode').textContent = `MOE: ${moeCode}`;
                                 loadTeacherDashboard();
@@ -1114,7 +1230,7 @@
             }
         });
         
-        console.log('✅ EduNexa Teacher Portal loaded successfully.');
+        console.log('✅ EduNexa Teacher Portal loaded successfully (subcollection version).');
     </script>
 </body>
 </html>
