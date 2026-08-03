@@ -1,333 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EduNexa Pro – Teacher Portal</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
-    </script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js">
-    </script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js">
-    </script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js">
-    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <style>
-        /* same base styles as parent portal, with teacher-specific tweaks */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, sans-serif;
-        }
-        body {
-            background: #f0f2f5;
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .login-container {
-            max-width: 420px;
-            margin: 60px auto;
-            background: white;
-            border-radius: 32px;
-            padding: 35px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-        .login-container .logo {
-            background: #0a2f2a;
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px;
-            font-size: 32px;
-            color: #ffcd3c;
-        }
-        .login-container h2 {
-            color: #0a2f2a;
-        }
-        .login-container h2 span {
-            color: #f59e0b;
-        }
-        .login-container p {
-            color: #64748b;
-            margin-bottom: 20px;
-        }
-        .login-form input {
-            width: 100%;
-            padding: 12px 16px;
-            margin: 8px 0;
-            border-radius: 12px;
-            border: 1px solid #ddd;
-            font-size: 14px;
-        }
-        .login-form button {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 16px;
-            cursor: pointer;
-            background: #0d9488;
-            color: white;
-            margin-top: 10px;
-        }
-        .login-form button:hover {
-            background: #0f766e;
-        }
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1e293b;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 40px;
-            z-index: 3000;
-            animation: fadeOut 3s ease;
-            font-size: 13px;
-            max-width: 90%;
-            text-align: center;
-        }
-        @keyframes fadeOut {
-            0% {
-                opacity: 1;
-            }
-            70% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-                visibility: hidden;
-            }
-        }
-        .top-bar {
-            background: white;
-            border-radius: 20px;
-            padding: 15px 20px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            align-items: center;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-        .top-bar h3 {
-            color: #0a2f2a;
-        }
-        .top-bar .user-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        .top-bar .user-info .role-badge {
-            background: #e8f5e9;
-            padding: 4px 14px;
-            border-radius: 20px;
-            color: #0d9488;
-            font-weight: 600;
-            font-size: 12px;
-        }
-        .top-bar .logout-btn {
-            background: #dc2626;
-            color: white;
-            border: none;
-            padding: 6px 16px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: 500;
-            font-size: 12px;
-        }
-        .top-bar .logout-btn:hover {
-            background: #b91c1c;
-        }
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-        .card {
-            background: white;
-            border-radius: 24px;
-            padding: 20px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-        .card h4 {
-            color: #0a2f2a;
-            border-bottom: 1px solid #eef2f5;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-        }
-        .card .stat {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #f8fafc;
-        }
-        .card .stat .label {
-            color: #64748b;
-        }
-        .card .stat .value {
-            font-weight: 600;
-            color: #0a2f2a;
-        }
-        .hidden {
-            display: none !important;
-        }
-        .loading {
-            text-align: center;
-            padding: 30px;
-            color: #64748b;
-            font-size: 16px;
-        }
-        .loading i {
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-        .marks-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
-        .marks-table th,
-        .marks-table td {
-            padding: 6px 8px;
-            text-align: left;
-            border-bottom: 1px solid #edf2f7;
-        }
-        .marks-table th {
-            background: #f8fafc;
-            font-weight: 600;
-        }
-        .marks-table input[type="number"] {
-            width: 60px;
-            padding: 4px;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            text-align: center;
-        }
-        .action-btn {
-            background: #0d9488;
-            color: white;
-            border: none;
-            padding: 6px 16px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: 500;
-            font-size: 13px;
-            margin: 2px;
-        }
-        .action-btn:hover {
-            background: #0f766e;
-        }
-        .action-btn.warning {
-            background: #f59e0b;
-        }
-        .action-btn.warning:hover {
-            background: #d97706;
-        }
-        @media (max-width: 768px) {
-            .container {
-                padding: 10px;
-            }
-            .top-bar {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
-            }
-            .top-bar .user-info {
-                justify-content: space-between;
-            }
-        }
+        /* Same base styles as parent portal, with teacher color tweaks */
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+        body { background:#f0f2f5; }
+        .container { max-width:1200px; margin:0 auto; padding:20px; }
+        .login-container { max-width:420px; margin:60px auto; background:white; border-radius:32px; padding:35px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.1); }
+        .login-container .logo { background:#0a2f2a; width:70px; height:70px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; font-size:32px; color:#ffcd3c; }
+        .login-container h2 { color:#0a2f2a; } .login-container h2 span { color:#f59e0b; }
+        .login-container p { color:#64748b; margin-bottom:20px; }
+        .login-form input { width:100%; padding:12px 16px; margin:8px 0; border-radius:12px; border:1px solid #ddd; font-size:14px; }
+        .login-form button { width:100%; padding:12px; border:none; border-radius:40px; font-weight:600; font-size:16px; cursor:pointer; background:#0d9488; color:white; margin-top:10px; }
+        .login-form button:hover { background:#0f766e; }
+        .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1e293b; color:white; padding:10px 20px; border-radius:40px; z-index:3000; animation:fadeOut 3s ease; font-size:13px; max-width:90%; }
+        @keyframes fadeOut { 0%{opacity:1} 70%{opacity:1} 100%{opacity:0;visibility:hidden} }
+        .top-bar { background:white; border-radius:20px; padding:15px 20px; margin-bottom:20px; display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+        .top-bar h3 { color:#0a2f2a; }
+        .top-bar .user-info { display:flex; align-items:center; gap:15px; }
+        .top-bar .user-info .role-badge { background:#e8f5e9; padding:4px 14px; border-radius:20px; color:#0d9488; font-weight:600; font-size:12px; }
+        .top-bar .logout-btn { background:#dc2626; color:white; border:none; padding:6px 16px; border-radius:30px; cursor:pointer; font-weight:500; font-size:12px; }
+        .top-bar .logout-btn:hover { background:#b91c1c; }
+        .dashboard-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+        .card { background:white; border-radius:24px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+        .card h4 { color:#0a2f2a; border-bottom:1px solid #eef2f5; padding-bottom:10px; margin-bottom:15px; }
+        .card .stat { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #f8fafc; }
+        .card .stat .label { color:#64748b; }
+        .card .stat .value { font-weight:600; color:#0a2f2a; }
+        .marks-table { width:100%; border-collapse:collapse; font-size:13px; }
+        .marks-table th, .marks-table td { padding:6px 8px; text-align:left; border-bottom:1px solid #edf2f7; }
+        .marks-table th { background:#f8fafc; font-weight:600; }
+        .marks-table input[type="number"] { width:60px; padding:4px; border-radius:8px; border:1px solid #ddd; text-align:center; }
+        .action-btn { background:#0d9488; color:white; border:none; padding:6px 16px; border-radius:30px; cursor:pointer; font-weight:500; font-size:13px; margin:2px; }
+        .action-btn:hover { background:#0f766e; }
+        .action-btn.warning { background:#f59e0b; }
+        .action-btn.warning:hover { background:#d97706; }
+        .hidden { display:none !important; }
+        .loading { text-align:center; padding:30px; color:#64748b; font-size:16px; }
+        .loading i { animation:spin 1s linear infinite; }
+        @keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+        @media (max-width:768px) { .container{padding:10px} .top-bar{flex-direction:column;align-items:stretch;gap:10px} .top-bar .user-info{justify-content:space-between} }
     </style>
 </head>
 <body>
-
-    <!-- ===== LOGIN SECTION ===== -->
     <div id="authSection" class="container">
         <div class="login-container">
             <div class="logo"><i class="fas fa-chalkboard-teacher"></i></div>
             <h2>EduNexa <span>Pro</span></h2>
             <p>Teacher Portal</p>
-            <form id="loginForm" class="login-form" onsubmit="return false;">
-                <input type="email" id="loginEmail" placeholder="Email Address" required />
-                <input type="password" id="loginPassword" placeholder="Password" required />
-                <input type="text" id="loginMoeCode" placeholder="School MOE Code" required />
+            <form class="login-form" onsubmit="return false;">
+                <input type="email" id="loginEmail" placeholder="Email Address" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <input type="text" id="loginMoeCode" placeholder="School MOE Code" required>
                 <button type="button" onclick="doLogin()">Login</button>
             </form>
-            <div style="margin-top: 12px; font-size: 13px; color: #64748b;">
-                <i class="fas fa-info-circle"></i> Use your school's MOE code.
-            </div>
+            <div style="margin-top:12px; font-size:13px; color:#64748b;"><i class="fas fa-info-circle"></i> Use school MOE code.</div>
         </div>
     </div>
 
-    <!-- ===== MAIN APP ===== -->
     <div id="mainApp" class="container hidden">
-        <!-- Top Bar -->
         <div class="top-bar">
             <h3>📚 <span id="schoolName">EduNexa Pro</span></h3>
             <div class="user-info">
                 <span id="teacherName" style="font-weight:600;"></span>
                 <span class="role-badge">👨‍🏫 Teacher</span>
-                <span style="font-size:12px; color:#64748b;" id="moeDisplay"></span>
-                <span style="font-size:12px; color:#64748b;" id="classDisplay"></span>
+                <span style="font-size:12px;color:#64748b;" id="moeDisplay"></span>
+                <span style="font-size:12px;color:#64748b;" id="classDisplay"></span>
                 <button class="logout-btn" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </div>
         </div>
-
-        <!-- Dashboard -->
         <div id="dashboard">
             <div class="dashboard-grid">
-                <!-- Class Overview -->
-                <div class="card">
-                    <h4>📊 My Class</h4>
-                    <div id="classOverview">
-                        <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading...</div>
-                    </div>
-                </div>
-
-                <!-- Marks Entry -->
-                <div class="card">
-                    <h4>✏️ Marks Entry</h4>
-                    <div id="marksEntry">
-                        <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading...</div>
-                    </div>
-                </div>
-
-                <!-- Attendance -->
-                <div class="card">
-                    <h4>📅 Attendance</h4>
-                    <div id="attendanceSection">
-                        <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading...</div>
-                    </div>
-                </div>
+                <div class="card"><h4>📊 My Class</h4><div id="classOverview"><div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading...</div></div></div>
+                <div class="card"><h4>✏️ Marks Entry</h4><div id="marksEntry"><div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading...</div></div></div>
+                <div class="card"><h4>📅 Attendance</h4><div id="attendanceSection"><div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading...</div></div></div>
             </div>
         </div>
     </div>
 
     <script>
-        // ==================== FIREBASE CONFIG ====================
         const firebaseConfig = {
             apiKey: "AIzaSyDrl4NXoDMygB8JBvffWex6owEf2y8_bjI",
             authDomain: "edunexa-cf19f.firebaseapp.com",
@@ -336,178 +94,96 @@
             messagingSenderId: "298034513849",
             appId: "1:298034513849:web:8a17d29307dd1a86ed1868"
         };
+        let auth, db, currentUser, teacherData, students=[], settings={}, attendanceRecords=[], markSheets=[];
+        let unsubscribeSchool = null;
 
-        let auth, db;
-        let currentUser = null;
-        let teacherData = null;
-        let students = [];
-        let settings = {};
-        let attendanceRecords = [];
-        let markSheets = [];
+        try { if (!firebase.apps.length) firebase.initializeApp(firebaseConfig); auth=firebase.auth(); db=firebase.firestore(); } catch(e){console.error(e);}
 
-        // ==================== INIT ====================
-        try {
-            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-            auth = firebase.auth();
-            db = firebase.firestore();
-        } catch (e) { console.error(e); }
-
-        // ==================== HELPERS ====================
         function showToast(msg, isErr) {
-            let t = document.createElement("div");
-            t.className = "toast";
-            t.style.background = isErr ? "#dc2626" : "#166534";
-            t.innerHTML = msg;
-            document.body.appendChild(t);
-            setTimeout(() => { if (t.parentNode) t.remove(); }, 3000);
+            let t=document.createElement("div"); t.className="toast"; t.style.background=isErr?"#dc2626":"#166534"; t.innerHTML=msg; document.body.appendChild(t); setTimeout(()=>{if(t.parentNode)t.remove();},3000);
         }
 
         function getSubjects(grade) {
-            const map = {
-                "PP1": ["Language Activities", "Mathematical Activities", "Environmental Activities",
-                    "Psychomotor Activities", "Religious Education"
-                ],
-                "PP2": ["Language Activities", "Mathematical Activities", "Environmental Activities",
-                    "Psychomotor Activities", "Religious Education"
-                ],
-                "Grade 1": ["English", "Kiswahili", "Mathematics", "Environmental Activities", "Creative Arts",
-                    "Religious Education"
-                ],
-                "Grade 2": ["English", "Kiswahili", "Mathematics", "Environmental Activities", "Creative Arts",
-                    "Religious Education"
-                ],
-                "Grade 3": ["English", "Kiswahili", "Mathematics", "Environmental Activities", "Creative Arts",
-                    "Religious Education"
-                ],
-                "Grade 4": ["English", "Kiswahili", "Mathematics", "Agriculture and Nutrition", "Science and Technology",
-                    "Social Studies", "Religious Education", "Creative Arts"
-                ],
-                "Grade 5": ["English", "Kiswahili", "Mathematics", "Agriculture and Nutrition", "Science and Technology",
-                    "Social Studies", "Religious Education", "Creative Arts"
-                ],
-                "Grade 6": ["English", "Kiswahili", "Mathematics", "Agriculture and Nutrition", "Science and Technology",
-                    "Social Studies", "Religious Education", "Creative Arts"
-                ],
-                "Grade 7": ["English", "Kiswahili", "Mathematics", "Integrated Science", "Pre-Technical Studies",
-                    "Agriculture and Nutrition", "Religious Education", "Social Studies", "Creative Arts"
-                ],
-                "Grade 8": ["English", "Kiswahili", "Mathematics", "Integrated Science", "Pre-Technical Studies",
-                    "Agriculture and Nutrition", "Religious Education", "Social Studies", "Creative Arts"
-                ],
-                "Grade 9": ["English", "Kiswahili", "Mathematics", "Integrated Science", "Pre-Technical Studies",
-                    "Agriculture and Nutrition", "Religious Education", "Social Studies", "Creative Arts"
-                ]
-            };
-            return map[grade] || [];
+            const map={
+                "PP1":["Language Activities","Mathematical Activities","Environmental Activities","Psychomotor Activities","Religious Education"],
+                "PP2":["Language Activities","Mathematical Activities","Environmental Activities","Psychomotor Activities","Religious Education"],
+                "Grade 1":["English","Kiswahili","Mathematics","Environmental Activities","Creative Arts","Religious Education"],
+                "Grade 2":["English","Kiswahili","Mathematics","Environmental Activities","Creative Arts","Religious Education"],
+                "Grade 3":["English","Kiswahili","Mathematics","Environmental Activities","Creative Arts","Religious Education"],
+                "Grade 4":["English","Kiswahili","Mathematics","Agriculture and Nutrition","Science and Technology","Social Studies","Religious Education","Creative Arts"],
+                "Grade 5":["English","Kiswahili","Mathematics","Agriculture and Nutrition","Science and Technology","Social Studies","Religious Education","Creative Arts"],
+                "Grade 6":["English","Kiswahili","Mathematics","Agriculture and Nutrition","Science and Technology","Social Studies","Religious Education","Creative Arts"],
+                "Grade 7":["English","Kiswahili","Mathematics","Integrated Science","Pre-Technical Studies","Agriculture and Nutrition","Religious Education","Social Studies","Creative Arts"],
+                "Grade 8":["English","Kiswahili","Mathematics","Integrated Science","Pre-Technical Studies","Agriculture and Nutrition","Religious Education","Social Studies","Creative Arts"],
+                "Grade 9":["English","Kiswahili","Mathematics","Integrated Science","Pre-Technical Studies","Agriculture and Nutrition","Religious Education","Social Studies","Creative Arts"]
+            }; return map[grade]||[];
         }
 
-        function getMark(student, subject) {
-            if (!student.marks) return 0;
-            let key = subject.toLowerCase().replace(/[^a-z]/g, '');
-            return student.marks[key] || 0;
-        }
+        function getMark(s, sub) { if(!s.marks) return 0; let key=sub.toLowerCase().replace(/[^a-z]/g,''); return s.marks[key]||0; }
+        function setMark(s, sub, val) { if(!s.marks) s.marks={}; let key=sub.toLowerCase().replace(/[^a-z]/g,''); s.marks[key]=val; }
+        function avg(s) { if(!s.marks) return 0; let vals=Object.values(s.marks); if(!vals.length) return 0; return vals.reduce((a,b)=>a+b,0)/vals.length; }
+        function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g,m=>m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
 
-        function setMark(student, subject, value) {
-            if (!student.marks) student.marks = {};
-            let key = subject.toLowerCase().replace(/[^a-z]/g, '');
-            student.marks[key] = value;
-        }
-
-        function avg(student) {
-            if (!student.marks) return 0;
-            let vals = Object.values(student.marks);
-            if (vals.length === 0) return 0;
-            return vals.reduce((a, b) => a + b, 0) / vals.length;
-        }
-
-        // ==================== LOGIN ====================
         async function doLogin() {
-            const email = document.getElementById('loginEmail').value.trim();
-            const password = document.getElementById('loginPassword').value.trim();
-            const moeCode = document.getElementById('loginMoeCode').value.trim().toUpperCase();
-
-            if (!email || !password || !moeCode) {
-                showToast('Please fill in all fields.', true);
-                return;
-            }
-
+            const email=document.getElementById('loginEmail').value.trim();
+            const password=document.getElementById('loginPassword').value.trim();
+            const moeCode=document.getElementById('loginMoeCode').value.trim().toUpperCase();
+            if(!email||!password||!moeCode){ showToast('Please fill all fields.',true); return; }
             try {
-                const userCred = await auth.signInWithEmailAndPassword(email, password);
-                currentUser = userCred.user;
-
-                const userDoc = await db.collection('users').doc(currentUser.uid).get();
-                if (!userDoc.exists) {
-                    showToast('User record not found.', true);
-                    return;
-                }
-                const userData = userDoc.data();
-                if (userData.moeCode !== moeCode) {
-                    showToast('MOE code does not match.', true);
-                    await auth.signOut();
-                    return;
-                }
-                if (userData.role !== 'teacher') {
-                    showToast('This account is not a teacher.', true);
-                    await auth.signOut();
-                    return;
-                }
-
-                const schoolId = userData.schoolId;
-                const schoolDoc = await db.collection('schools').doc(schoolId).get();
-                if (!schoolDoc.exists) {
-                    showToast('School data not found.', true);
-                    return;
-                }
-                const schoolData = schoolDoc.data();
-                settings = schoolData.settings || {};
-                students = schoolData.students || [];
-                attendanceRecords = schoolData.attendanceRecords || [];
-                markSheets = schoolData.markSheets || [];
-
-                // Find teacher data
-                teacherData = (schoolData.teachers || []).find(t => t.email === email);
-                if (!teacherData) {
-                    showToast('Teacher profile not found.', true);
-                    return;
-                }
-
-                document.getElementById('schoolName').innerText = settings.name || 'EduNexa Pro';
-                document.getElementById('teacherName').innerText = teacherData.name || email;
-                document.getElementById('moeDisplay').innerText = `MOE: ${moeCode}`;
-                document.getElementById('classDisplay').innerText = `${teacherData.grade} - ${teacherData.stream}`;
-
+                const userCred=await auth.signInWithEmailAndPassword(email,password);
+                currentUser=userCred.user;
+                const userDoc=await db.collection('users').doc(currentUser.uid).get();
+                if(!userDoc.exists){ showToast('User not found.',true); return; }
+                const userData=userDoc.data();
+                if(userData.moeCode!==moeCode){ showToast('MOE code mismatch.',true); await auth.signOut(); return; }
+                if(userData.role!=='teacher'){ showToast('Not a teacher account.',true); await auth.signOut(); return; }
+                const schoolId=userData.schoolId;
+                const schoolDoc=await db.collection('schools').doc(schoolId).get();
+                if(!schoolDoc.exists){ showToast('School not found.',true); return; }
+                const data=schoolDoc.data();
+                settings=data.settings||{};
+                students=data.students||[];
+                attendanceRecords=data.attendanceRecords||[];
+                markSheets=data.markSheets||[];
+                teacherData=(data.teachers||[]).find(t=>t.email===email);
+                if(!teacherData){ showToast('Teacher profile not found.',true); return; }
+                document.getElementById('schoolName').innerText=settings.name||'EduNexa Pro';
+                document.getElementById('teacherName').innerText=teacherData.name||email;
+                document.getElementById('moeDisplay').innerText=`MOE: ${moeCode}`;
+                document.getElementById('classDisplay').innerText=`${teacherData.grade} - ${teacherData.stream}`;
                 document.getElementById('authSection').classList.add('hidden');
                 document.getElementById('mainApp').classList.remove('hidden');
-
                 loadDashboard();
-            } catch (error) {
-                showToast('Login failed: ' + error.message, true);
-            }
+                if(unsubscribeSchool) unsubscribeSchool();
+                unsubscribeSchool = db.collection('schools').doc(schoolId).onSnapshot(snap=>{
+                    if(snap.exists){
+                        const d=snap.data();
+                        students=d.students||[];
+                        attendanceRecords=d.attendanceRecords||[];
+                        markSheets=d.markSheets||[];
+                        loadDashboard();
+                    }
+                });
+            } catch(err){ showToast('Login failed: '+err.message,true); }
         }
 
-        // ==================== LOGOUT ====================
         function doLogout() {
-            auth.signOut();
-            currentUser = null;
+            if(unsubscribeSchool) unsubscribeSchool();
+            auth.signOut(); currentUser=null;
             document.getElementById('authSection').classList.remove('hidden');
             document.getElementById('mainApp').classList.add('hidden');
-            showToast('Logged out', false);
+            showToast('Logged out',false);
         }
 
-        // ==================== LOAD DASHBOARD ====================
         function loadDashboard() {
-            const grade = teacherData.grade;
-            const stream = teacherData.stream;
-            const myStudents = students.filter(s => s.class === grade && s.stream === stream);
-
-            // Class Overview
-            const overviewContainer = document.getElementById('classOverview');
-            if (myStudents.length === 0) {
-                overviewContainer.innerHTML = '<p style="color:#64748b;">No students in your class.</p>';
-            } else {
-                const total = myStudents.length;
-                const avgAll = myStudents.reduce((sum, s) => sum + avg(s), 0) / total;
-                overviewContainer.innerHTML = `
+            const grade=teacherData.grade, stream=teacherData.stream;
+            const myStudents=students.filter(s=>s.class===grade && s.stream===stream);
+            const overview=document.getElementById('classOverview');
+            if(!myStudents.length){ overview.innerHTML='<p style="color:#64748b;">No students in your class.</p>'; }
+            else {
+                const total=myStudents.length;
+                const avgAll=myStudents.reduce((sum,s)=>sum+avg(s),0)/total;
+                overview.innerHTML=`
                     <div class="stat"><span class="label">Total Students</span><span class="value">${total}</span></div>
                     <div class="stat"><span class="label">Class Average</span><span class="value">${avgAll.toFixed(1)}%</span></div>
                     <div style="margin-top:8px;">
@@ -516,226 +192,137 @@
                     </div>
                 `;
             }
-
-            // Load marks entry by default
             loadMarksEntry();
-
-            // Load attendance
             loadAttendanceEntry();
         }
 
-        // ==================== MARKS ENTRY ====================
         function loadMarksEntry() {
-            const container = document.getElementById('marksEntry');
-            const grade = teacherData.grade;
-            const stream = teacherData.stream;
-            const myStudents = students.filter(s => s.class === grade && s.stream === stream);
-            const subs = getSubjects(grade);
-
-            if (myStudents.length === 0) {
-                container.innerHTML = '<p style="color:#64748b;">No students to enter marks for.</p>';
-                return;
-            }
-
-            // Find or create a sheet for this class
-            let sheet = markSheets.find(s => s.name === `${grade}_${stream}`);
-            if (!sheet) {
-                sheet = { name: `${grade}_${stream}`, data: {} };
-                markSheets.push(sheet);
-            }
-            const sheetKey = `${grade}_${stream}`;
-            if (!sheet.data[sheetKey]) {
-                sheet.data[sheetKey] = {};
-                myStudents.forEach(s => {
-                    sheet.data[sheetKey][s.id] = {};
-                    subs.forEach(sub => {
-                        sheet.data[sheetKey][s.id][sub] = getMark(s, sub);
-                    });
+            const container=document.getElementById('marksEntry');
+            const grade=teacherData.grade, stream=teacherData.stream;
+            const myStudents=students.filter(s=>s.class===grade && s.stream===stream);
+            const subs=getSubjects(grade);
+            if(!myStudents.length){ container.innerHTML='<p style="color:#64748b;">No students.</p>'; return; }
+            let sheet=markSheets.find(s=>s.name===`${grade}_${stream}`);
+            if(!sheet){ sheet={name:`${grade}_${stream}`, data:{}}; markSheets.push(sheet); }
+            const sheetKey=`${grade}_${stream}`;
+            if(!sheet.data[sheetKey]){ sheet.data[sheetKey]={}; myStudents.forEach(s=>{ sheet.data[sheetKey][s.id]={}; subs.forEach(sub=>{ sheet.data[sheetKey][s.id][sub]=getMark(s,sub); }); }); }
+            let html=`<div style="overflow-x:auto;"><table class="marks-table"><thead><tr><th>Student</th>${subs.map(s=>`<th>${s}</th>`).join('')}<th>Avg</th></tr></thead><tbody>`;
+            myStudents.forEach(s=>{
+                const studentData=sheet.data[sheetKey][s.id]||{};
+                let total=0;
+                html+=`<tr><td><strong>${escapeHtml(s.name)}</strong></td>`;
+                subs.forEach(sub=>{
+                    const val=studentData[sub]!==undefined?studentData[sub]:getMark(s,sub);
+                    total+=val;
+                    html+=`<td><input type="number" class="mark-input" data-student="${s.id}" data-sub="${sub}" value="${val}" min="0" max="100" step="1" onchange="updateMark(this)"></td>`;
                 });
-            }
-
-            let html = `
-                <div style="overflow-x:auto;">
-                    <table class="marks-table">
-                        <thead><tr><th>Student</th>${subs.map(s => `<th>${s}</th>`).join('')}<th>Avg</th></tr></thead>
-                        <tbody>
-            `;
-            myStudents.forEach(s => {
-                const studentData = sheet.data[sheetKey][s.id] || {};
-                let total = 0;
-                html += `<tr><td><strong>${escapeHtml(s.name)}</strong></td>`;
-                subs.forEach(sub => {
-                    const val = studentData[sub] !== undefined ? studentData[sub] : getMark(s, sub);
-                    total += val;
-                    html +=
-                        `<td><input type="number" class="mark-input" data-student="${s.id}" data-sub="${sub}" value="${val}" min="0" max="100" step="1" onchange="updateMark(this)"></td>`;
-                });
-                const avgVal = subs.length ? (total / subs.length) : 0;
-                html += `<td><strong>${avgVal.toFixed(1)}%</strong></td></tr>`;
+                const avgVal=subs.length?total/subs.length:0;
+                html+=`<td><strong>${avgVal.toFixed(1)}%</strong></td></tr>`;
             });
-            html += `
-                        </tbody>
-                    </table>
-                </div>
-                <div style="margin-top:10px;">
-                    <button class="action-btn" onclick="saveMarks()">💾 Save Marks</button>
-                </div>
-            `;
-            container.innerHTML = html;
+            html+=`</tbody></table></div><div style="margin-top:10px;"><button class="action-btn" onclick="saveMarks()">💾 Save Marks</button></div>`;
+            container.innerHTML=html;
         }
 
         async function updateMark(input) {
-            // Auto-save on change
-            const studentId = parseInt(input.dataset.student);
-            const subject = input.dataset.sub;
-            const val = Math.min(100, Math.max(0, parseInt(input.value) || 0));
-            const student = students.find(s => s.id === studentId);
-            if (!student) return;
+            const studentId=parseInt(input.dataset.student), subject=input.dataset.sub;
+            const val=Math.min(100,Math.max(0,parseInt(input.value)||0));
+            const student=students.find(s=>s.id===studentId);
+            if(!student) return;
             setMark(student, subject, val);
-            // Update sheet data
-            const grade = teacherData.grade;
-            const stream = teacherData.stream;
-            const sheetKey = `${grade}_${stream}`;
-            let sheet = markSheets.find(s => s.name === `${grade}_${stream}`);
-            if (!sheet) {
-                sheet = { name: `${grade}_${stream}`, data: {} };
-                markSheets.push(sheet);
-            }
-            if (!sheet.data[sheetKey]) sheet.data[sheetKey] = {};
-            if (!sheet.data[sheetKey][studentId]) sheet.data[sheetKey][studentId] = {};
-            sheet.data[sheetKey][studentId][subject] = val;
+            const grade=teacherData.grade, stream=teacherData.stream;
+            const sheetKey=`${grade}_${stream}`;
+            let sheet=markSheets.find(s=>s.name===`${grade}_${stream}`);
+            if(!sheet){ sheet={name:`${grade}_${stream}`, data:{}}; markSheets.push(sheet); }
+            if(!sheet.data[sheetKey]) sheet.data[sheetKey]={};
+            if(!sheet.data[sheetKey][studentId]) sheet.data[sheetKey][studentId]={};
+            sheet.data[sheetKey][studentId][subject]=val;
+            const row=input.closest('tr');
+            const inputs=row.querySelectorAll('.mark-input');
+            let total=0; inputs.forEach(inp=>total+=parseInt(inp.value)||0);
+            const avgCell=row.cells[row.cells.length-1];
+            const avgVal=(total/inputs.length).toFixed(1);
+            avgCell.innerHTML=`<strong>${avgVal}%</strong>`;
+            // Auto-save to Firestore (debounced or immediate)
+            await saveMarksSilent();
+        }
 
-            // Update row average
-            const row = input.closest('tr');
-            const inputs = row.querySelectorAll('.mark-input');
-            let total = 0;
-            inputs.forEach(inp => total += parseInt(inp.value) || 0);
-            const avgCell = row.cells[row.cells.length - 1];
-            const avgVal = (total / inputs.length).toFixed(1);
-            avgCell.innerHTML = `<strong>${avgVal}%</strong>`;
+        let saveTimeout=null;
+        async function saveMarksSilent() {
+            if(saveTimeout) clearTimeout(saveTimeout);
+            saveTimeout=setTimeout(async ()=>{
+                try {
+                    const userDoc=await db.collection('users').doc(currentUser.uid).get();
+                    const userData=userDoc.data();
+                    const schoolDoc=await db.collection('schools').doc(userData.schoolId).get();
+                    if(!schoolDoc.exists) return;
+                    const data=schoolDoc.data();
+                    data.markSheets=markSheets;
+                    await db.collection('schools').doc(userData.schoolId).set(data,{merge:true});
+                    console.log('Marks auto-saved');
+                } catch(e){ console.warn('Auto-save error:',e); }
+            }, 1000);
         }
 
         async function saveMarks() {
             try {
-                // Save all marks to Firestore via the main save function (but we can just update the school doc)
-                // We'll save markSheets to the school document.
-                const schoolId = currentUser.uid; // Actually schoolId is from userData
-                const userDoc = await db.collection('users').doc(currentUser.uid).get();
-                const userData = userDoc.data();
-                const schoolDoc = await db.collection('schools').doc(userData.schoolId).get();
-                if (!schoolDoc.exists) return;
-                const data = schoolDoc.data();
-                data.markSheets = markSheets;
-                await db.collection('schools').doc(userData.schoolId).set(data, { merge: true });
-                showToast('✅ Marks saved successfully!', false);
-            } catch (e) {
-                showToast('Error saving marks: ' + e.message, true);
-            }
+                const userDoc=await db.collection('users').doc(currentUser.uid).get();
+                const userData=userDoc.data();
+                const schoolDoc=await db.collection('schools').doc(userData.schoolId).get();
+                if(!schoolDoc.exists) return;
+                const data=schoolDoc.data();
+                data.markSheets=markSheets;
+                await db.collection('schools').doc(userData.schoolId).set(data,{merge:true});
+                showToast('✅ Marks saved!',false);
+            } catch(e){ showToast('Error saving: '+e.message,true); }
         }
 
-        // ==================== ATTENDANCE ENTRY ====================
         function loadAttendanceEntry() {
-            const container = document.getElementById('attendanceSection');
-            const grade = teacherData.grade;
-            const stream = teacherData.stream;
-            const myStudents = students.filter(s => s.class === grade && s.stream === stream);
-            const today = new Date().toISOString().split('T')[0];
-
-            if (myStudents.length === 0) {
-                container.innerHTML = '<p style="color:#64748b;">No students to mark attendance.</p>';
-                return;
-            }
-
-            let html = `
-                <div style="font-size:13px; margin-bottom:8px;">Date: <strong>${today}</strong></div>
-                <div style="overflow-x:auto;">
-                    <table class="marks-table">
-                        <thead><tr><th>Student</th><th>Status</th></tr></thead>
-                        <tbody>
-            `;
-            myStudents.forEach(s => {
-                const existing = attendanceRecords.find(r => r.studentId === s.id && r.date === today);
-                const status = existing ? existing.status : 'Present';
-                html += `
-                    <tr>
-                        <td><strong>${escapeHtml(s.name)}</strong></td>
-                        <td>
-                            <select class="attendance-select" data-student="${s.id}" style="padding:4px 8px; border-radius:8px; border:1px solid #ddd;">
-                                <option value="Present" ${status === 'Present' ? 'selected' : ''}>✅ Present</option>
-                                <option value="Absent" ${status === 'Absent' ? 'selected' : ''}>❌ Absent</option>
-                                <option value="Excused" ${status === 'Excused' ? 'selected' : ''}>⏳ Excused</option>
-                            </select>
-                        </td>
-                    </tr>
-                `;
+            const container=document.getElementById('attendanceSection');
+            const grade=teacherData.grade, stream=teacherData.stream;
+            const myStudents=students.filter(s=>s.class===grade && s.stream===stream);
+            const today=new Date().toISOString().split('T')[0];
+            if(!myStudents.length){ container.innerHTML='<p style="color:#64748b;">No students.</p>'; return; }
+            let html=`<div style="font-size:13px;margin-bottom:8px;">Date: <strong>${today}</strong></div><div style="overflow-x:auto;"><table class="marks-table"><thead><tr><th>Student</th><th>Status</th></tr></thead><tbody>`;
+            myStudents.forEach(s=>{
+                const existing=attendanceRecords.find(r=>r.studentId===s.id && r.date===today);
+                const status=existing?existing.status:'Present';
+                html+=`<tr><td><strong>${escapeHtml(s.name)}</strong></td><td><select class="attendance-select" data-student="${s.id}" style="padding:4px 8px;border-radius:8px;border:1px solid #ddd;"><option value="Present" ${status==='Present'?'selected':''}>✅ Present</option><option value="Absent" ${status==='Absent'?'selected':''}>❌ Absent</option><option value="Excused" ${status==='Excused'?'selected':''}>⏳ Excused</option></select></td></tr>`;
             });
-            html += `
-                        </tbody>
-                    </table>
-                </div>
-                <div style="margin-top:10px;">
-                    <button class="action-btn" onclick="saveAttendance()">💾 Save Attendance</button>
-                </div>
-            `;
-            container.innerHTML = html;
+            html+=`</tbody></table></div><div style="margin-top:10px;"><button class="action-btn" onclick="saveAttendance()">💾 Save Attendance</button></div>`;
+            container.innerHTML=html;
         }
 
         async function saveAttendance() {
             try {
-                const grade = teacherData.grade;
-                const stream = teacherData.stream;
-                const today = new Date().toISOString().split('T')[0];
-                const selects = document.querySelectorAll('.attendance-select');
-                const records = [];
-                selects.forEach(sel => {
-                    const studentId = parseInt(sel.dataset.student);
-                    const status = sel.value;
-                    records.push({ studentId, status });
+                const grade=teacherData.grade, stream=teacherData.stream;
+                const today=new Date().toISOString().split('T')[0];
+                const selects=document.querySelectorAll('.attendance-select');
+                const records=[];
+                selects.forEach(sel=>{
+                    const studentId=parseInt(sel.dataset.student);
+                    records.push({studentId, status:sel.value});
                 });
-
-                // Remove existing records for today
-                attendanceRecords = attendanceRecords.filter(r => !(r.date === today && r.class === grade && r.stream ===
-                    stream));
-
-                records.forEach(r => {
+                attendanceRecords=attendanceRecords.filter(r=>!(r.date===today && r.class===grade && r.stream===stream));
+                records.forEach(r=>{
                     attendanceRecords.push({
-                        studentId: r.studentId,
-                        date: today,
-                        status: r.status,
-                        class: grade,
-                        stream: stream,
-                        weekNumber: 1,
-                        term: 'Term 2, 2025',
-                        timestamp: new Date().toISOString()
+                        studentId:r.studentId, date:today, status:r.status,
+                        class:grade, stream:stream,
+                        weekNumber:1, term:'Term 2, 2025',
+                        timestamp:new Date().toISOString()
                     });
                 });
-
-                // Save to Firestore
-                const userDoc = await db.collection('users').doc(currentUser.uid).get();
-                const userData = userDoc.data();
-                const schoolDoc = await db.collection('schools').doc(userData.schoolId).get();
-                if (!schoolDoc.exists) return;
-                const data = schoolDoc.data();
-                data.attendanceRecords = attendanceRecords;
-                await db.collection('schools').doc(userData.schoolId).set(data, { merge: true });
-                showToast('✅ Attendance saved!', false);
-            } catch (e) {
-                showToast('Error saving attendance: ' + e.message, true);
-            }
+                const userDoc=await db.collection('users').doc(currentUser.uid).get();
+                const userData=userDoc.data();
+                const schoolDoc=await db.collection('schools').doc(userData.schoolId).get();
+                if(!schoolDoc.exists) return;
+                const data=schoolDoc.data();
+                data.attendanceRecords=attendanceRecords;
+                await db.collection('schools').doc(userData.schoolId).set(data,{merge:true});
+                showToast('✅ Attendance saved!',false);
+            } catch(e){ showToast('Error: '+e.message,true); }
         }
 
-        // ==================== UTILITY ====================
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
-        }
-
-        // ==================== AUTO LOGIN CHECK ====================
-        auth.onAuthStateChanged(async (user) => {
-            if (user) {
-                if (user.email) document.getElementById('loginEmail').value = user.email;
-            }
-        });
+        auth.onAuthStateChanged(user=>{ if(user && user.email) document.getElementById('loginEmail').value=user.email; });
     </script>
 </body>
 </html>
